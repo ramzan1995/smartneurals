@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A1628;
+  --foreground: #E8F4FF;
+  --primary: #00BFFF;
+  --primary-foreground: #0A1628;
+  --secondary: #4169E1;
+  --secondary-foreground: #E8F4FF;
+  --accent: #00E5FF;
+  --accent-foreground: #0A1628;
+  --muted: #1A2A4A;
+  --muted-foreground: #7A9CC0;
+  --card: #0F1F3D;
+  --card-foreground: #E8F4FF;
+  --border: #1E3560;
+  --input: #1A2A4A;
+  --ring: #00BFFF;
+  --radius: 0.5rem;
+  --font-sans: var(--font-manrope), sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00BFFF 0%, #4169E1 50%, #00E5FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgba(0, 191, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 191, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.3), 0 0 60px rgba(0, 191, 255, 0.1);
+  }
+
+  .glow-text-cyan {
+    text-shadow: 0 0 30px rgba(0, 191, 255, 0.5);
+  }
+
+  .border-glow {
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.1), inset 0 0 15px rgba(0, 191, 255, 0.05);
+  }
+
+  .glass-dark {
+    background: rgba(15, 31, 61, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 191, 255, 0.15);
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  /* ── Responsive & Touch Improvements ── */
+
+  /* Ensure minimum touch target size on interactive elements */
+  /* Prevent layout shift from font loading */
+  .font-stable {
+    font-display: swap;
+    size-adjust: 100%;
+  }
+
+  /* Improve tap highlight on mobile */
+  .touch-action-manipulation {
+    touch-action: manipulation;
+  }
+
+  /* Prevent text size adjustment on orientation change */
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Reduce motion for users who prefer it — improves INP */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Tablet-specific improvements */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  /* Improve CLS: reserve space for animated elements */
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+
+  /* will-change hints for GPU-composited animations */
+  .glass-dark {
+    will-change: auto;
+  }
+
+  .glass-dark:hover {
+    will-change: border-color, box-shadow;
+  }
+}
+
+/* Animations */
+@keyframes animationIn {
+  0% { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+
+@keyframes beamDrop {
+  0% { top: -20%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+@keyframes circuitTrace {
+  0% { stroke-dashoffset: 500; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,191,255,0.3); }
+  50% { box-shadow: 0 0 30px rgba(0,191,255,0.7), 0 0 60px rgba(0,191,255,0.3); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmerText {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes rotateOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-in { animation: animationIn 0.8s ease-out forwards; }
+.animate-fade-up { animation: fadeUp 0.7s ease-out forwards; }
+.animate-float { animation: floatY 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-orbit { animation: rotateOrbit 20s linear infinite; }
+
+.animate-on-scroll { opacity: 1; }
+
+.text-shimmer {
+  background: linear-gradient(to right, #E8F4FF 20%, #7A9CC0 40%, #E8F4FF 60%, #7A9CC0 80%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerText 5s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0A1628; }
+::-webkit-scrollbar-thumb { background: #1E3560; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #00BFFF; }
+
+/* Details/Summary */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] summary ~ * { animation: fadeUp 0.3s ease-out; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Improve form input touch targets on mobile */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+    min-height: 48px;
+  }
+
+  /* Improve button tap targets */
+  button[type="submit"] {
+    min-height: 52px;
+  }
+}
